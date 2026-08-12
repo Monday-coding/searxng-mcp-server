@@ -32,14 +32,14 @@ Set the following environment variables:
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `SEARXNG_URL` | SearXNG instance URL | `https://search.sapti.me` |
+| `SEARXNG_URL` | SearXNG instance URL | `http://localhost:8888` (local Docker) |
 | `SEARXNG_ENGINES` | Comma-separated engine list | (none — uses all) |
 | `SEARXNG_LANG` | Search language code | `en-US` |
 
 Example:
 
 ```bash
-export SEARXNG_URL="https://searx.example.com"
+export SEARXNG_URL="http://localhost:8888"
 export SEARXNG_ENGINES="google,bing,duckduckgo"
 export SEARXNG_LANG="zh-TW"
 ```

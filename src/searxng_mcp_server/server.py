@@ -10,7 +10,7 @@ from mcp.server.fastmcp import FastMCP
 # Configuration
 # ---------------------------------------------------------------------------
 
-DEFAULT_SEARXNG_URL = "https://search.sapti.me"  # public instance fallback
+DEFAULT_SEARXNG_URL = "http://localhost:8888"  # local Docker instance
 SEARXNG_URL_ENV = "SEARXNG_URL"
 SEARXNG_ENGINES_ENV = "SEARXNG_ENGINES"       # comma-separated, e.g. google,bing,duckduckgo
 SEARXNG_LANG_ENV = "SEARXNG_LANG"              # e.g. en-US, zh-TW
@@ -61,8 +61,8 @@ class SearXNGClient:
             params["categories"] = ",".join(categories)
         if engines:
             params["engines"] = ",".join(engines)
-        else:
-            params["engines"] = ",".join(self.engines) if self.engines else None
+        elif self.engines:
+            params["engines"] = ",".join(self.engines)
 
         lang = language or self.language
         if lang:
